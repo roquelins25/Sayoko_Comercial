@@ -1,0 +1,147 @@
+table 'admin sales'
+	lineageTag: 330bf2e2-7aad-4b8a-8e94-090c9ead0b0f
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: 22b631e4-8dd5-4821-8b8a-04409f2295eb
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column organization_id
+		dataType: int64
+		formatString: 0
+		lineageTag: d94a81c5-7c3d-4690-b2ac-e6ef2f926231
+		summarizeBy: none
+		sourceColumn: organization_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sale_number
+		dataType: string
+		lineageTag: c458dcc3-87ba-4ec7-aba6-c575a945d9df
+		summarizeBy: none
+		sourceColumn: sale_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 86f69472-72f9-4222-90c1-c9cf33807b5e
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_name
+		dataType: string
+		lineageTag: f06a3cec-19cf-4214-b278-d60a72bf410a
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_amount
+		dataType: double
+		lineageTag: 4a6a7b84-3e36-4a1b-9422-ade03c9e7686
+		summarizeBy: sum
+		sourceColumn: total_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column payment_method
+		dataType: string
+		lineageTag: 67107b8f-8a4a-4b84-82ce-6670c103e727
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column notes
+		dataType: string
+		lineageTag: 78cf077a-27f1-460b-8bd8-cc09f2472370
+		summarizeBy: none
+		sourceColumn: notes
+
+		annotation SummarizationSetBy = Automatic
+
+	column finalized_at
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3d4e4123-f856-42d3-8804-a0a0d321522e
+		summarizeBy: none
+		sourceColumn: finalized_at
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cancelled_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6458f15e-d90c-4b02-bdac-133e545ad678
+		summarizeBy: none
+		sourceColumn: cancelled_at
+
+		variation Variation
+			isDefault
+			relationship: ce0afdf9-f635-40bd-bfcb-ef48a8aa03b1
+			defaultHierarchy: LocalDateTable_5d6fa410-561f-45e7-ba2f-13430a80450b.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by
+		dataType: string
+		lineageTag: 6fb9644d-fa1b-45ae-8894-d9c932e2f231
+		summarizeBy: none
+		sourceColumn: created_by
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1f126393-39fb-4a91-9a59-6ad8d16d7dd7
+		summarizeBy: none
+		sourceColumn: created_at
+
+		variation Variation
+			isDefault
+			relationship: e42f10c3-33da-4f8e-bfd0-8c48c9e87b23
+			defaultHierarchy: LocalDateTable_1c8c986c-fb90-446d-888d-124e114a3674.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column updated_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2ded4de4-a46a-4291-965c-30fa00a1b055
+		summarizeBy: none
+		sourceColumn: updated_at
+
+		variation Variation
+			isDefault
+			relationship: 44ede740-9012-4ed8-8cd5-753a6c5972fa
+			defaultHierarchy: LocalDateTable_ffa548e2-70eb-4c30-bc5f-886e0ff70df6.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'admin sales' = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database("ep-hidden-dew-adoz0s47.c-2.us-east-1.aws.neon.tech", "neondb"),
+				    admin_sales = Fonte{[Schema="admin",Item="sales"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(admin_sales,{{"finalized_at", type date}}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Tipo Alterado",null,"Cliente Padrão",Replacer.ReplaceValue,{"customer_name"})
+				in
+				    #"Valor Substituído"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

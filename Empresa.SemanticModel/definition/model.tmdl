@@ -1,0 +1,33 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["admin sale_items","admin sales","admin organizations","_Medidas","admin dishes"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'admin sale_items'
+ref table DateTableTemplate_a8f315a1-d63d-4d3c-8bcd-fd753af51efc
+ref table 'admin sales'
+ref table LocalDateTable_5d6fa410-561f-45e7-ba2f-13430a80450b
+ref table LocalDateTable_1c8c986c-fb90-446d-888d-124e114a3674
+ref table LocalDateTable_ffa548e2-70eb-4c30-bc5f-886e0ff70df6
+ref table 'CALENDARIO DAX'
+ref table LocalDateTable_e3cebdc1-d232-465c-87c2-0ddcb6ff2de3
+ref table 'admin organizations'
+ref table LocalDateTable_cbc1c1e4-988d-4ca2-a1ee-4b9ccbe80ea8
+ref table LocalDateTable_0e4b121a-0e9d-43f5-85b9-273a44d6cc5d
+ref table _Medidas
+ref table xParametro
+ref table 'admin dishes'
+ref table LocalDateTable_6605d3be-e412-4f7a-b0fb-747ce5a8c3af
+ref table LocalDateTable_9a11cfce-8ec0-449a-9bbd-df2202608998
+
+ref cultureInfo pt-BR
+

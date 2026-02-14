@@ -1,0 +1,48 @@
+table xParametro
+	lineageTag: a79bb214-d238-4562-9026-de410337d544
+
+	column xParametro
+		lineageTag: 7acbf4dd-5845-4cac-a0f3-47864e388711
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'xParametro Pedido'
+
+		relatedColumnDetails
+			groupByColumn: 'xParametro Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'xParametro Campos'
+		isHidden
+		lineageTag: 4b1493a3-e938-49a0-9a27-c859171a6e77
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'xParametro Pedido'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'xParametro Pedido'
+		isHidden
+		formatString: 0
+		lineageTag: 1c2f572a-ae27-4322-b0fe-d337b4876fa6
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition xParametro = calculated
+		mode: import
+		source =
+				{
+				    ("01. Vendas", NAMEOF('_Medidas'[01. Total Vendas]), 0),
+				    ("02. Quantidade", NAMEOF('_Medidas'[02. Total Quantidade]), 1)
+				}
+
+	annotation PBI_Id = 78964047e3a4496c987d30eb61906262
+

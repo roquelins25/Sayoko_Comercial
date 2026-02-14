@@ -1,0 +1,89 @@
+table 'admin sale_items'
+	lineageTag: 33c69b8d-45c0-4b5d-b2d4-e7722171ecb6
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: 51118ea6-43e8-4a91-8278-0f6b44fee849
+		summarizeBy: sum
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sale_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 74f267d1-faca-491d-b5b2-4ce4f9f1141e
+		summarizeBy: none
+		sourceColumn: sale_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_type
+		dataType: string
+		lineageTag: bb18a425-e807-479c-b6b5-36092174fc62
+		summarizeBy: none
+		sourceColumn: item_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_id
+		dataType: int64
+		formatString: 0
+		lineageTag: c8f7c2f6-fab4-426f-8875-70071b5724fc
+		summarizeBy: sum
+		sourceColumn: item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_name
+		dataType: string
+		lineageTag: cc3e75ad-8fa6-44c2-9b8b-42837f36ddae
+		summarizeBy: none
+		sourceColumn: item_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: double
+		lineageTag: eb44b950-9289-4f90-8fa8-79437135935b
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unit_price
+		dataType: double
+		lineageTag: 84afec15-62e6-4bd6-a9b0-c75ad743d8c0
+		summarizeBy: sum
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_price
+		dataType: double
+		lineageTag: a075db24-d587-4eaa-9f6a-a2c8b0a5fec0
+		summarizeBy: sum
+		sourceColumn: total_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'admin sale_items' = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database("ep-hidden-dew-adoz0s47.c-2.us-east-1.aws.neon.tech", "neondb"),
+				    admin_sale_items = Fonte{[Schema="admin",Item="sale_items"]}[Data]
+				in
+				    admin_sale_items
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,96 @@
+{
+  "name": "Custom",
+  "dataColors": [
+    "#EF0707",
+    "#114B5F",
+    "#028090",
+    "#E4FDE1",
+    "#456990",
+    "#F4D58D",
+    "#D9B300",
+    "#D64550"
+  ],
+  "textClasses": {
+    "label": {
+      "color": "#000000",
+      "fontFace": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
+      "fontSize": 8
+    },
+    "callout": {
+      "color": "#000000",
+      "fontSize": 12
+    },
+    "title": {
+      "color": "#000000",
+      "fontFace": "'Courier New'",
+      "fontSize": 10
+    },
+    "header": {
+      "color": "#000000",
+      "fontFace": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
+      "fontSize": 10
+    }
+  },
+  "bad": "#EF0707",
+  "neutral": "#EFEFE8",
+  "good": "#76D3A3",
+  "minimum": "#90E0F3",
+  "center": "#EFEFE8",
+  "maximum": "#0878E0",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "visualTooltip": [
+          {
+            "themedTitleFontColor": {
+              "solid": {
+                "color": "#000000"
+              }
+            },
+            "themedValueFontColor": {
+              "solid": {
+                "color": "#000000"
+              }
+            },
+            "actionFontColor": {
+              "solid": {
+                "color": "#000000"
+              }
+            }
+          }
+        ],
+        "visualHeaderTooltip": [
+          {
+            "themedTitleFontColor": {
+              "solid": {
+                "color": "#000000"
+              }
+            }
+          }
+        ],
+        "outspacePane": [
+          {
+            "transparency": 100,
+            "foregroundColor": {
+              "solid": {
+                "color": "#000000"
+              }
+            },
+            "titleSize": 8,
+            "headerSize": 8
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "outspace": [
+          {
+            "transparency": 100
+          }
+        ]
+      }
+    }
+  },
+  "foreground": "#000000"
+}

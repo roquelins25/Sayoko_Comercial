@@ -1,0 +1,56 @@
+relationship ce0afdf9-f635-40bd-bfcb-ef48a8aa03b1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'admin sales'.cancelled_at
+	toColumn: LocalDateTable_5d6fa410-561f-45e7-ba2f-13430a80450b.Date
+
+relationship e42f10c3-33da-4f8e-bfd0-8c48c9e87b23
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'admin sales'.created_at
+	toColumn: LocalDateTable_1c8c986c-fb90-446d-888d-124e114a3674.Date
+
+relationship 44ede740-9012-4ed8-8cd5-753a6c5972fa
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'admin sales'.updated_at
+	toColumn: LocalDateTable_ffa548e2-70eb-4c30-bc5f-886e0ff70df6.Date
+
+relationship 5175e1e4-9bd7-4382-a12e-7c84d0c66b6a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'CALENDARIO DAX'.Date
+	toColumn: LocalDateTable_e3cebdc1-d232-465c-87c2-0ddcb6ff2de3.Date
+
+relationship 43d093fc-8eeb-6ff5-0fe8-f153f343fa6d
+	fromColumn: 'admin sales'.finalized_at
+	toColumn: 'CALENDARIO DAX'.Date
+
+relationship 2b25593b-b468-447d-9894-fdc38bbe9366
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'admin organizations'.created_at
+	toColumn: LocalDateTable_cbc1c1e4-988d-4ca2-a1ee-4b9ccbe80ea8.Date
+
+relationship 7b2bb8c3-486a-45d5-860a-2b981ea69e91
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'admin organizations'.updated_at
+	toColumn: LocalDateTable_0e4b121a-0e9d-43f5-85b9-273a44d6cc5d.Date
+
+relationship 6d6f29a5-92f3-ac6d-6c0e-02d0a0bef103
+	fromColumn: 'admin sales'.organization_id
+	toColumn: 'admin organizations'.id
+
+relationship a2657502-9811-4d21-d1ad-0bc86b81a863
+	fromColumn: 'admin sale_items'.sale_id
+	toColumn: 'admin sales'.id
+
+relationship 6ecf807a-ea86-48f6-a43e-aa18323471e6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'admin dishes'.created_at
+	toColumn: LocalDateTable_6605d3be-e412-4f7a-b0fb-747ce5a8c3af.Date
+
+relationship cc0c1150-ca9f-4569-a113-dc04967a503f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'admin dishes'.updated_at
+	toColumn: LocalDateTable_9a11cfce-8ec0-449a-9bbd-df2202608998.Date
+
+relationship c7d2ea7c-ac83-be06-38c2-97cad997a8f2
+	fromColumn: 'admin dishes'.organization_id
+	toColumn: 'admin organizations'.id
+

@@ -1,0 +1,189 @@
+table 'CALENDARIO DAX'
+	lineageTag: c609e294-91ca-48c6-b702-0e11be93a19c
+
+	column Date
+		formatString: Short Date
+		lineageTag: ae2d3edf-a6dc-47af-9e89-a6c6f6be3b1c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 5175e1e4-9bd7-4382-a12e-7c84d0c66b6a
+			defaultHierarchy: LocalDateTable_e3cebdc1-d232-465c-87c2-0ddcb6ff2de3.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		formatString: 0
+		lineageTag: 4b9f056a-194f-415a-94da-97bf26e452d5
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Ano]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês
+		formatString: 0
+		lineageTag: e8573385-2504-44c3-b339-6702d6974201
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Mês]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome do Mês'
+		lineageTag: 1abd1838-5b23-4740-bca7-ba320f1d9535
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Nome do Mês]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês Abrev'
+		lineageTag: 2627d943-d8dc-44ee-b6eb-1054905d620d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mês Abrev]
+
+		annotation SummarizationSetBy = Automatic
+
+	column trimestre
+		formatString: 0
+		lineageTag: 042870c9-52a5-4182-aed1-cda668b67a2d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [trimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Semestre
+		lineageTag: 8b2e0c22-5bed-4fb1-8c4f-7571b5a1474c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Semestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dia
+		formatString: 0
+		lineageTag: 9aa31dc4-c3ca-4386-b880-8e63d598c115
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Dia]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiasSemana
+		lineageTag: c08ed4b5-38c0-4d92-a707-62eee4564de4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DiasSemana]
+
+		annotation SummarizationSetBy = Automatic
+
+	column SemanaAbrv
+		lineageTag: 47cdd0a4-bdd8-43ce-87ad-7e00269be067
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [SemanaAbrv]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano-Mes
+		lineageTag: f3d52464-98f7-4f26-a91b-2fc39f5e2321
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ano-Mes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnoMesOrdem
+		formatString: 0
+		lineageTag: e21434bd-a909-495f-833e-1fab3ff5295a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [AnoMesOrdem]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiaSemanaOrdem
+		formatString: 0
+		lineageTag: 238192ca-f591-4f37-a2ac-c8f2272f4d03
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [DiaSemanaOrdem]
+
+		annotation SummarizationSetBy = Automatic
+
+	column SemanaAno
+		formatString: 0
+		lineageTag: a98634cf-d54f-469d-82e8-ab24a8fd5273
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [SemanaAno]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Temporada
+		lineageTag: 8553c4b0-f84c-4fb4-9214-8f7f559af63e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Temporada]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesAtual
+		lineageTag: ae02eadf-94f9-42ff-89dd-e34e4af05721
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MesAtual]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'CALENDARIO DAX' = calculated
+		mode: import
+		source = ```
+				
+				var minAno = YEAR(MIN('admin sales'[finalized_at]))
+				var MaxAno = YEAR(MAX('admin sales'[finalized_at]))
+				return
+				ADDCOLUMNS(
+				    FILTER(
+				        CALENDARAUTO(),
+				        YEAR([Date]) >= minAno &&
+				        YEAR([Date]) <= MaxAno),
+				        "Ano", YEAR([Date]),
+				        "Mês", MONTH([Date]),
+				        "Nome do Mês", FORMAT([Date],"mmmm","PT-BR"),
+				        "Mês Abrev",FORMAT([Date],"mmm"),
+				        "trimestre", QUARTER([Date]),
+				        "Semestre", IF(MONTH([Date]) <= 6, "1º Semestre", "2º Semestre"),
+				        "Dia",DAY([Date]),
+				        "DiasSemana",SWITCH(
+				            WEEKDAY([Date]),
+				            1,"Domingo",
+				            2,"Segunda",
+				            3,"Terça",
+				            4,"Quarta",
+				            5,"Quinta",
+				            6,"Sexta",
+				            7,"Sabado"),
+				        "SemanaAbrv", FORMAT( [Date], "ddd"),
+				        "Ano-Mes",FORMAT([Date],"mmm","PT-BR")&"-"&RIGHT(YEAR([Date]),2),
+				        "AnoMesOrdem", YEAR( [Date] )*100 + MONTH([Date]),
+				        "DiaSemanaOrdem",WEEKDAY( [Date],1),
+				        "SemanaAno", WEEKNUM( [Date] ),
+				        "Temporada", SWITCH(
+				                        TRUE(),
+				                        [Date] >= DATE( 2023,01,01 ) && [Date] < DATE( 2024,04,30 ), "2023-2024",
+				                        [Date] >= DATE( 2024,05,01 ) && [Date] < DATE( 2025,04,30 ), "2024-2025",
+				                        [Date] >= DATE( 2025,05,01 ) && [Date] < DATE( 2026,04,30 ), "2025-2026"),
+				        "MesAtual", IF( MONTH( [Date] ) = MONTH( TODAY() ) && YEAR( [Date] ) = YEAR( TODAY() ), "MesAtual", "Outros" )
+				        )
+				
+				```
+
+	annotation PBI_Id = ba9e645c0af447fe9972e6785d6f8ece
+

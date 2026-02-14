@@ -1,0 +1,120 @@
+table 'admin organizations'
+	lineageTag: 0123dd14-134a-4ea9-9935-7d258bd6bce5
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: 5fe4ad22-ed9a-4cfe-b0d1-87da289c3253
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: b38fecb2-edc5-405c-86dd-61c3260c17e3
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column email
+		dataType: string
+		lineageTag: ce5f5985-8686-4314-8bcc-b097a5506067
+		summarizeBy: none
+		sourceColumn: email
+
+		annotation SummarizationSetBy = Automatic
+
+	column phone
+		dataType: string
+		lineageTag: 8b53ffb2-bcb3-496e-a740-247900a58879
+		summarizeBy: none
+		sourceColumn: phone
+
+		annotation SummarizationSetBy = Automatic
+
+	column address
+		dataType: string
+		lineageTag: 1ba797a6-67e8-482a-9bf4-154922958490
+		summarizeBy: none
+		sourceColumn: address
+
+		annotation SummarizationSetBy = Automatic
+
+	column contact_person
+		dataType: string
+		lineageTag: c081055d-b496-41d6-88fa-65ba15c868d1
+		summarizeBy: none
+		sourceColumn: contact_person
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1b69d329-4d04-4817-9f68-0234817b6560
+		summarizeBy: none
+		sourceColumn: created_at
+
+		variation Variation
+			isDefault
+			relationship: 2b25593b-b468-447d-9894-fdc38bbe9366
+			defaultHierarchy: LocalDateTable_cbc1c1e4-988d-4ca2-a1ee-4b9ccbe80ea8.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column updated_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 712918fe-0b49-41b9-8b5c-2785eb6376e6
+		summarizeBy: none
+		sourceColumn: updated_at
+
+		variation Variation
+			isDefault
+			relationship: 7b2bb8c3-486a-45d5-860a-2b981ea69e91
+			defaultHierarchy: LocalDateTable_0e4b121a-0e9d-43f5-85b9-273a44d6cc5d.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_restaurant_feature
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a11b879c-a7c0-496b-869e-cfd6c17229cb
+		summarizeBy: none
+		sourceColumn: has_restaurant_feature
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_inventory_feature
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: cdee1869-9b6f-4bae-8ca1-1880208f9fed
+		summarizeBy: none
+		sourceColumn: has_inventory_feature
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_sales_feature
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f0f59b4b-2a61-4465-95d7-4482d01a4393
+		summarizeBy: none
+		sourceColumn: has_sales_feature
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'admin organizations' = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database("ep-hidden-dew-adoz0s47.c-2.us-east-1.aws.neon.tech", "neondb"),
+				    admin_organizations = Fonte{[Schema="admin",Item="organizations"]}[Data]
+				in
+				    admin_organizations
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,152 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 215.20739052775389
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 742.62004745408171,
+            "y": 1013.6709123495195
+          },
+          "nodeIndex": "admin sale_items",
+          "nodeLineageTag": "33c69b8d-45c0-4b5d-b2d4-e7722171ecb6",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 448.54270369945982,
+            "y": 612.37896203673472
+          },
+          "nodeIndex": "admin sales",
+          "nodeLineageTag": "330bf2e2-7aad-4b8a-8e94-090c9ead0b0f",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 480.92798548463395,
+            "y": 1337.629575852581
+          },
+          "nodeIndex": "CALENDARIO DAX",
+          "nodeLineageTag": "c609e294-91ca-48c6-b702-0e11be93a19c",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 770.65994696308519,
+            "y": 133.33099888343335
+          },
+          "nodeIndex": "admin organizations",
+          "nodeLineageTag": "0123dd14-134a-4ea9-9935-7d258bd6bce5",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 215.35818822695066
+          },
+          "nodeIndex": "_Medidas",
+          "nodeLineageTag": "12752979-239e-412c-9d7b-63e2bcdbb10c",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 367.83595142935167
+          },
+          "nodeIndex": "xParametro",
+          "nodeLineageTag": "a79bb214-d238-4562-9026-de410337d544",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1005.987228797539,
+            "y": 611.83146981602658
+          },
+          "nodeIndex": "admin dishes",
+          "nodeLineageTag": "21935959-2171-446f-b577-c29955dae17a",
+          "size": {
+            "height": 300,
+            "width": 197.3573381717888
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 1541.8841731156715,
+            "y": 631.95337947546864
+          },
+          "nodeIndex": "admin employees",
+          "nodeLineageTag": "940a458c-82af-469a-be50-6a998c3ee7f8",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1232.8554741166267,
+            "y": 614.16875244777907
+          },
+          "nodeIndex": "admin general_expenses",
+          "nodeLineageTag": "65d35cfa-0042-4b2c-8019-c806a1b03e49",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 1037.858710797278,
+            "y": 1010.4837494492814
+          },
+          "nodeIndex": "admin ingredients",
+          "nodeLineageTag": "6e0418cf-b312-47ea-9571-d8c448887661",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 4
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 60.406847404822159,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

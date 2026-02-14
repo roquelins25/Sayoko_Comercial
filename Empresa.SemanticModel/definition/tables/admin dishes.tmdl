@@ -1,0 +1,114 @@
+table 'admin dishes'
+	lineageTag: 21935959-2171-446f-b577-c29955dae17a
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: 97889322-b483-407b-9403-c84a11127d9f
+		summarizeBy: sum
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column organization_id
+		dataType: int64
+		formatString: 0
+		lineageTag: c7bfa830-84d1-46c5-9a06-6896347ee847
+		summarizeBy: none
+		sourceColumn: organization_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: fd6cf2e0-019c-4cc7-92e3-616c357a7ccc
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column image_url
+		dataType: string
+		lineageTag: dd566704-b00f-4688-bb20-1f0c80f4ba12
+		summarizeBy: none
+		sourceColumn: image_url
+
+		annotation SummarizationSetBy = Automatic
+
+	column price
+		dataType: double
+		lineageTag: 3e26bd55-425e-40b5-98c1-c561c9e5dee4
+		summarizeBy: sum
+		sourceColumn: price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column created_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 72997e62-17ce-4be8-b221-572b04fc9b7b
+		summarizeBy: none
+		sourceColumn: created_at
+
+		variation Variation
+			isDefault
+			relationship: 6ecf807a-ea86-48f6-a43e-aa18323471e6
+			defaultHierarchy: LocalDateTable_6605d3be-e412-4f7a-b0fb-747ce5a8c3af.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column updated_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: df40d592-03fb-4287-ada6-3b1ddb1c84a3
+		summarizeBy: none
+		sourceColumn: updated_at
+
+		variation Variation
+			isDefault
+			relationship: cc0c1150-ca9f-4569-a113-dc04967a503f
+			defaultHierarchy: LocalDateTable_9a11cfce-8ec0-449a-9bbd-df2202608998.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column group
+		dataType: string
+		lineageTag: bd23affc-9fe7-489b-b88d-37544e5a1027
+		summarizeBy: none
+		sourceColumn: group
+
+		annotation SummarizationSetBy = Automatic
+
+	column assembly_time
+		dataType: int64
+		formatString: 0
+		lineageTag: ce8b97f2-6934-476f-8208-6995bb461bad
+		summarizeBy: sum
+		sourceColumn: assembly_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column available_for_sale
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4b34c8b7-5516-4794-80b4-6d4b3db9d09c
+		summarizeBy: none
+		sourceColumn: available_for_sale
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'admin dishes' = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database("ep-hidden-dew-adoz0s47.c-2.us-east-1.aws.neon.tech", "neondb"),
+				    admin_dishes = Fonte{[Schema="admin",Item="dishes"]}[Data]
+				in
+				    admin_dishes
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
